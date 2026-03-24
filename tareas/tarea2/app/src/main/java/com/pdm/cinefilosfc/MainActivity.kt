@@ -1,10 +1,11 @@
 package com.pdm.cinefilosfc
-
 import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import android.content.Intent
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.squareup.picasso.Picasso
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -15,7 +16,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.new_review)
-
+        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigationView)
         val tvTitle = findViewById<TextView>(R.id.tv_movie_title)
         val tvYear = findViewById<TextView>(R.id.tv_movie_year)
         val tvGenre = findViewById<TextView>(R.id.tv_movie_genre)
@@ -50,6 +51,33 @@ class MainActivity : AppCompatActivity() {
                     e.printStackTrace()
                 }
             }
+
         }
+        bottomNav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_home -> {
+                    val intent = Intent(this, MainActivity::class.java)
+                    startActivity(intent)
+                    true
+                }
+                R.id.nav_search -> {
+                    true
+                }
+                R.id.nav_profile -> {
+                    val intent = Intent(this, PerfilActivity::class.java)
+                    startActivity(intent)
+                    true
+                }
+                R.id.nav_settings -> {
+                    true
+                }
+                else -> false
+            }
+        }
+
+
+
     }
 }
+
+
