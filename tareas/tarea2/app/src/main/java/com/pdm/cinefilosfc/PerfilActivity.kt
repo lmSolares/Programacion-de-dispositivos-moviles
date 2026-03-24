@@ -10,6 +10,7 @@ class PerfilActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.perfil)
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigationView)
+        bottomNav.selectedItemId = R.id.nav_profile
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_home -> {
@@ -21,8 +22,6 @@ class PerfilActivity : AppCompatActivity() {
                     true
                 }
                 R.id.nav_profile -> {
-                    val intent = Intent(this, PerfilActivity::class.java)
-                    startActivity(intent)
                     true
                 }
                 R.id.nav_settings -> {
